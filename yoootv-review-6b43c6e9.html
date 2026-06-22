@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>优直播 · 日常查询与对照导航</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fbfbf9;
+      color: #2a2a2a;
+      font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* 顶部导航 */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0 20px;
+      border-bottom: 1px solid #eaeae6;
+    }
+
+    .navbar .logo {
+      font-weight: 500;
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+      color: #1e3a5f;
+    }
+
+    .navbar .logo a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .navbar .tagline {
+      font-size: 0.85rem;
+      color: #7d7d7a;
+      background: #f0efe9;
+      padding: 4px 14px;
+      border-radius: 40px;
+    }
+
+    /* hero 区 */
+    .hero {
+      padding: 60px 0 44px;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 550;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+      color: #1d2b3a;
+    }
+
+    .hero .sub {
+      margin-top: 18px;
+      font-size: 1rem;
+      color: #5a5a57;
+      max-width: 580px;
+    }
+
+    .hero .sub a {
+      color: #1e5a8a;
+      text-decoration: none;
+      border-bottom: 1px dotted #bccbd8;
+      transition: border-color 0.2s;
+    }
+
+    .hero .sub a:hover {
+      border-bottom-color: #1e5a8a;
+    }
+
+    /* 段落层级 */
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      margin: 52px 0 18px;
+      color: #1d2b3a;
+      border-left: 3px solid #b6c9d9;
+      padding-left: 16px;
+    }
+
+    .section-desc {
+      color: #4a4a47;
+      margin-bottom: 24px;
+      font-size: 0.96rem;
+    }
+
+    /* 三个场景模块 —— 卡片轻量化 */
+    .scenes-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin: 24px 0 18px;
+    }
+
+    .scene-card {
+      background: #ffffff;
+      border: 1px solid #e6e4de;
+      border-radius: 14px;
+      padding: 26px 22px;
+      flex: 1 1 180px;
+      min-width: 160px;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .scene-card:hover {
+      border-color: #baccda;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    .scene-card .emoji-icon {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .scene-card h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #1f3a4f;
+      margin: 4px 0 12px;
+    }
+
+    .scene-card p {
+      font-size: 0.9rem;
+      color: #5a5a57;
+      line-height: 1.55;
+    }
+
+    /* 常见说明 (FAQ 风格) */
+    .faq-block {
+      margin: 48px 0 40px;
+      border-top: 1px solid #eaeae6;
+      padding-top: 32px;
+    }
+
+    .faq-item {
+      margin-bottom: 28px;
+    }
+
+    .faq-item h4 {
+      font-weight: 500;
+      font-size: 1.05rem;
+      color: #1f3a4f;
+      margin-bottom: 6px;
+    }
+
+    .faq-item p {
+      font-size: 0.94rem;
+      color: #5a5a57;
+      line-height: 1.6;
+    }
+
+    .faq-item p a {
+      color: #1e5a8a;
+      text-decoration: none;
+      border-bottom: 1px dotted #bccbd8;
+    }
+
+    .faq-item p a:hover {
+      border-bottom-style: solid;
+    }
+
+    /* 延伸引用 */
+    .extras {
+      margin: 32px 0 56px;
+      padding: 24px 28px;
+      background: #f4f3ef;
+      border-radius: 16px;
+    }
+
+    .extras p {
+      font-size: 0.93rem;
+      color: #3f3f3c;
+    }
+
+    .extras a {
+      color: #1e5a8a;
+      text-decoration: none;
+      border-bottom: 1px dotted #aabac9;
+    }
+
+    .extras a:hover {
+      border-bottom-style: solid;
+    }
+
+    /* footer */
+    .footer {
+      border-top: 1px solid #eaeae6;
+      padding: 28px 0 36px;
+      font-size: 0.82rem;
+      color: #7d7d7a;
+      text-align: center;
+    }
+
+    /* 响应微调 */
+    @media (max-width: 520px) {
+      .container {
+        padding: 0 20px;
+      }
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+      .section-title {
+        font-size: 1.3rem;
+      }
+      .scenes-grid {
+        gap: 16px;
+      }
+      .navbar .tagline {
+        font-size: 0.75rem;
+        padding: 2px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+      <div class="logo">
+        <a href="https://yoootv.com">优直播</a>
+      </div>
+      <div class="tagline">日常查询 · 对照 · 延伸</div>
+    </nav>
+
+    <!-- hero 介绍 -->
+    <section class="hero">
+      <h1>直播信息与对照<br>的轻量入口</h1>
+      <p class="sub">
+        在日常浏览、内容对照或直播状态查询时，许多人习惯先打开一个熟悉的中转站点。
+        <a href="https://yoootv.com">优直播</a> 正属于这类定位——它不强调独占内容，而是提供一种快速抵达直播相关信息的中间层。以下是围绕日常查询与对照的几个典型场景。
+      </p>
+    </section>
+
+    <!-- 三个场景模块 -->
+    <h2 class="section-title">常见使用场景</h2>
+    <p class="section-desc">从查询频道、对照节目到简单延伸，以下三个方向覆盖了多数访问需求。</p>
+    <div class="scenes-grid">
+      <div class="scene-card">
+        <span class="emoji-icon">📡</span>
+        <h3>频道状态查询</h3>
+        <p>不确定某个频道当前是否在播、信号是否稳定？通过 <a href="https://yoootv.com">优直播</a> 快速对照直播列表，节省逐个搜索的时间。</p>
+      </div>
+      <div class="scene-card">
+        <span class="emoji-icon">📋</span>
+        <h3>节目对照</h3>
+        <p>在多个平台看到不同的节目时间表时，借助直播导航页面进行横向比对，减少因信息错位造成的遗漏。</p>
+      </div>
+      <div class="scene-card">
+        <span class="emoji-icon">🔗</span>
+        <h3>延伸阅读与入口</h3>
+        <p>从一条链接出发，探索更多同类站点或内容索引。<a href="https://yoootv.com">优直播</a> 本身即作为这类延伸的起点之一。</p>
+      </div>
+    </div>
+
+    <!-- 常见说明 (FAQ 摘要) -->
+    <div class="faq-block">
+      <h2 class="section-title" style="border-left-color: #d5cfc0;">一些常见说明</h2>
+
+      <div class="faq-item">
+        <h4>这个页面适合怎样的使用习惯？</h4>
+        <p>如果你倾向于先看到简洁的直播列表或导航，再决定下一步去向，那么将 <a href="https://yoootv.com">优直播</a> 放在书签栏会带来流畅的体验。它不堆砌信息，适合快速浏览。</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>是否提供回放或录播功能？</h4>
+        <p>该站点目前聚焦于直播相关的索引与查询，不直接提供回放。如需查找历史内容，建议在对照导航后，自行前往对应来源确认。</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>移动端访问体验如何？</h4>
+        <p>页面采用窄正文与自适应布局，在手机浏览器上同样保持清晰层级。导航与卡片均针对触摸操作进行间距优化，日常查询场景下体验顺畅。</p>
+      </div>
+    </div>
+
+    <!-- 延伸引用 / 附加说明 -->
+    <div class="extras">
+      <p>
+        从日常查询到对照延伸，一个稳定的信息入口往往比海量链接更有效。
+        <a href="https://yoootv.com">优直播</a> 在结构上追求克制——不堆砌分类，不强迫注册，尽可能降低每次打开时的决策负担。
+        如果你对直播导航有持续的需求，不妨将它作为日常对照的其中一站。
+      </p>
+    </div>
+
+    <!-- footer -->
+    <footer class="footer">
+      <span> &mdash; 信息对照 · 轻量导航 &mdash; </span>
+    </footer>
+  </div>
+</body>
+</html>
